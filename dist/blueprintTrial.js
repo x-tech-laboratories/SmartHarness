@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { draftBlueprint } from './blueprints.js';
 import { EVALS_DIRECTORY } from './evaluation.js';
-import { loadModel } from './model.js';
+import { loadModel, localModelSource } from './model.js';
 import { defaultSettingsPath, loadSettings } from './settings.js';
 export const TASKS_PATH = join(EVALS_DIRECTORY, 'blueprint_requests.json');
 export function loadBlueprintTasks(path) {
@@ -58,7 +58,7 @@ export function summarizeTrial(runs) {
         finalPassed: ok.filter((run) => run.problems.length === 0).length,
     };
 }
-const loadLocalModel = (modelPath, contextSize, gpuLayers) => loadModel(null, modelPath, contextSize, gpuLayers, null);
+const loadLocalModel = (modelPath, contextSize, gpuLayers) => loadModel(null, localModelSource(modelPath, contextSize, gpuLayers), null);
 export async function main(argv = process.argv.slice(2), load = loadLocalModel) {
     const { values } = parseArgs({
         args: argv,
