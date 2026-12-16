@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 import { draftBlueprint, type BlueprintDraft } from './blueprints.js';
 import { EVALS_DIRECTORY } from './evaluation.js';
-import { loadModel, type ChatModel } from './model.js';
+import { loadModel, localModelSource, type ChatModel } from './model.js';
 import { defaultSettingsPath, loadSettings } from './settings.js';
 
 export const TASKS_PATH = join(EVALS_DIRECTORY, 'blueprint_requests.json');
@@ -79,7 +79,7 @@ export function summarizeTrial(runs: TrialRun[]): { runs: number; errors: number
 
 type ModelLoader = (modelPath: string, contextSize: number, gpuLayers: number) => Promise<ChatModel>;
 
-const loadLocalModel: ModelLoader = (modelPath, contextSize, gpuLayers) => loadModel(null, modelPath, contextSize, gpuLayers, null);
+const loadLocalModel: ModelLoader = (modelPath, contextSize, gpuLayers) => loadModel(null, localModelSource(modelPath, contextSize, gpuLayers), null);
 
 export async function main(argv = process.argv.slice(2), load: ModelLoader = loadLocalModel): Promise<number> {
     const { values } = parseArgs({
