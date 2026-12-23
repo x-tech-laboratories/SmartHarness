@@ -220,6 +220,19 @@ describe('web search', () => {
         ]);
     });
 
+    it('reads a redirect only from DuckDuckGo itself, not from a host whose name ends the same', () => {
+        const page = [
+            '<a class="result__a" href="https://html.duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.test%2Fsub">Sub</a>',
+            '<a class="result__a" href="https://notduckduckgo.com/l/?uddg=https%3A%2F%2Fexample.test%2Fother">Other</a>',
+        ].join('');
+        expect(parseSearchResults(page).map((result) => result.url)).toEqual(['https://example.test/sub', 'https://notduckduckgo.com/l/?uddg=https%3A%2F%2Fexample.test%2Fother']);
+    });
+
+    it('leaves no tag in a title', () => {
+        const page = '<a class="result__a" href="https://example.test/one">A <<b>i>b</i> &lt;c&gt;</a>';
+        expect(parseSearchResults(page)[0].title).toBe('A i>b <c>');
+    });
+
     it('keeps results within the settings and reports them to the callback', async () => {
         const requests: FakeRequest[] = [];
         const reported: Array<[string, unknown[]]> = [];

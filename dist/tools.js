@@ -754,8 +754,17 @@ function attribute(attributes, name) {
     const match = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(attributes);
     return match ? unescapeHtml(match[1] ?? match[2] ?? match[3]) : null;
 }
+// Remove every tag, repeating until nothing changes, so no tag is left.
+function withoutTags(html) {
+    let text = html;
+    for (let before = ''; text !== before;) {
+        before = text;
+        text = text.replace(/<[^>]*>/g, '');
+    }
+    return text;
+}
 function plainText(html) {
-    return unescapeHtml(html.replace(/<[^>]*>/g, ''))
+    return unescapeHtml(withoutTags(html))
         .split(/\s+/)
         .filter(Boolean)
         .join(' ');
@@ -769,7 +778,7 @@ function resultUrl(href) {
     catch {
         return null;
     }
-    if (parsed.hostname.endsWith('duckduckgo.com')) {
+    if (parsed.hostname === 'duckduckgo.com' || parsed.hostname.endsWith('.duckduckgo.com')) {
         const target = parsed.searchParams.get('uddg');
         // A link to DuckDuckGo itself without a target is an advert.
         return target && /^https?:\/\//.test(target) ? target : null;
