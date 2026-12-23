@@ -32,16 +32,16 @@
         "recall-benchmark": "node dist/recallBenchmark.js"
     },
     "dependencies": {
-        "@modelcontextprotocol/sdk": "^1.32.2",
-        "node-llama-cpp": "^3.22.4",
+        "@modelcontextprotocol/sdk": "^1.32.3",
+        "node-llama-cpp": "^3.22.5",
         "sqlite-vec": "^0.1.9",
         "yaml": "^2.9.1"
     },
     "devDependencies": {
         "@types/node": "^24.19.5",
         "@vitest/coverage-v8": "^5.1.2",
-        "oxlint": "^1.98.0",
-        "typescript": "^7.0.2",
+        "oxlint": "^1.99.0",
+        "typescript": "^7.1.2",
         "vitest": "^5.1.0"
     }
 }
